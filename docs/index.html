@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Envelopes · URA</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#d6fa77" />
+            <path
+              d="M7 10v7a9 9 0 0 0 18 0v-7M13 10v7a3 3 0 0 0 6 0v-7"
+              stroke="#193e36"
+              stroke-width="3"
+              fill="none"
+            /></svg
+          >URA</strong
+        ><span>DocuSign workspace</span><b id="mode">Loading…</b>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div>
+          <h1>Envelopes</h1>
+          <p id="subtitle" role="status">Reading activity…</p>
+        </div>
+        <button hidden id="create">＋ New simulation</button>
+      </section>
+      <div id="metrics"></div>
+      <div class="tools">
+        <input
+          type="search"
+          id="query"
+          aria-label="Search envelopes"
+          placeholder="Search title, signer or ID"
+        /><select aria-label="Filter by status" id="filter">
+          <option value="">All statuses</option></select
+        ><button class="light" id="reset" hidden>Reset demo</button>
+      </div>
+      <div id="list"></div>
+      <footer id="count" aria-live="polite"></footer>
+    </main>
+    <dialog id="modal">
+      <form method="dialog">
+        <button class="light close" aria-label="Close">×</button>
+      </form>
+      <h2 id="heading"></h2>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>
