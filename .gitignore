@@ -88,3 +88,14 @@ logs/
 # Chaves privadas
 *.key
 *.pem
+.env*
+config.env*
+*.pem
+*.key
+*.tfstate*
+*.tfvars
+.terraform/
+*.zip
+.venv/
+*.sqlite*
+.DS_Store
