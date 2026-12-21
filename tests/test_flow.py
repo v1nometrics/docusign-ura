@@ -68,3 +68,34 @@ class Flow(unittest.TestCase):
             s3.get_object.assert_called_once_with(
                 Bucket="docs", Key="inbox/a b.pdf", VersionId="v"
             )
+
+    def test_sheets_snapshot(self):
+        from ura.__main__ import export
+
+        with (
+            patch("ura.__main__.table") as table,
+            patch("gspread.service_account") as service,
+        ):
+            db = table.return_value
+            db.scan.side_effect = [
+                {"Items": [{"id": "upload#foo"}], "LastEvaluatedKey": {"id": "foo"}},
+                {
+                    "Items": [
+                        dict(
+                            id="e1",
+                            upload="k",
+                            name="A",
+                            email="a@example.com",
+                            title="=sample",
+                            updated="now",
+                            status="sent",
+                        )
+                    ]
+                },
+            ]
+            sheet = service.return_value.open_by_key.return_value.worksheet.return_value
+            sheet.row_count = 100
+            export("mock")
+            self.assertTrue(sheet.update.call_args.kwargs["raw"])
+            self.assertEqual(sheet.update.call_args.args[0][1][1], "=sample")
+            sheet.batch_clear.assert_called_once_with(["A3:F100"])
