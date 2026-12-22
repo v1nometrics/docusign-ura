@@ -31,17 +31,16 @@ const statuses = [
   "voided",
   "pending",
 ];
-for (const s of statuses)
-  el("filter").add(new Option(s[0].toUpperCase() + s.slice(1), s));
+for (const s of statuses) el("filter").add(new Option(s, s));
 function render() {
   const count = (...states) =>
     rows.filter((r) => states.includes(r.status)).length;
   el("metrics").replaceChildren(
     ...Object.entries({
-      "Total envelopes": rows.length,
-      "Awaiting signature": count("sent", "delivered"),
-      Completed: count("completed"),
-      "Needs review": count("pending", "declined", "voided"),
+      envelopes: rows.length,
+      "awaiting signature": count("sent", "delivered"),
+      completed: count("completed"),
+      "needs review": count("pending", "declined", "voided"),
     }).map(([label, num]) => {
       const a = node("article", label);
       a.append(node("b", num));
@@ -58,7 +57,7 @@ function render() {
   );
   const head = node("div");
   head.className = "row";
-  for (const label of ["Document", "Signer", "Status", "Updated", ""])
+  for (const label of ["document", "signer", "status", "updated", ""])
     head.append(node("span", label));
   list.replaceChildren(head);
   for (const r of shown) {
@@ -82,7 +81,7 @@ function render() {
           year: "numeric",
         }),
       ),
-      node("span", "›"),
+      node("span", "↗"),
     );
     row.onclick = () => details(r);
     list.append(row);
@@ -110,15 +109,18 @@ function details(r) {
       r.id,
       r.name,
       r.email,
-      "Status · " + r.status,
-      new Date(r.updated).toLocaleString(),
+      "status · " + r.status,
+      new Date(r.updated).toLocaleString("en-GB", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }),
     ].map((t) => node("p", t)),
   );
   if (demo && ["sent", "delivered"].includes(r.status)) {
     for (const status of r.status === "sent"
       ? ["delivered", "completed", "declined", "voided"]
       : ["completed", "declined", "voided"]) {
-      const button = node("button", "Simulate · " + status);
+      const button = node("button", "simulate · " + status);
       button.onclick = () => {
         r.status = status;
         r.updated = new Date().toISOString();
@@ -154,7 +156,7 @@ el("create").onclick = () => {
   }
   form.append(
     node("p", "Use fictional details. Nothing is sent or saved."),
-    node("button", "Create simulation"),
+    node("button", "create simulation"),
   );
   form.onsubmit = (e) => {
     e.preventDefault();
@@ -167,7 +169,7 @@ el("create").onclick = () => {
     el("modal").close();
     clearFilters();
   };
-  openDialog("New simulation", form);
+  openDialog("new simulation", form);
 };
 el("reset").onclick = () => {
   rows = sample();
@@ -181,14 +183,14 @@ async function start() {
     const data = await res.json();
     demo = data === null;
     rows = demo ? sample() : data;
-    el("mode").textContent = demo ? "Local demo" : "AWS · Read only";
+    el("mode").textContent = demo ? "local demo" : "aws · read only";
     el("subtitle").textContent = demo
       ? "Simulated activity. No emails are sent."
       : "DynamoDB snapshot. Refresh to reload.";
     el("create").hidden = el("reset").hidden = !demo;
     render();
   } catch {
-    el("mode").textContent = "Unavailable";
+    el("mode").textContent = "unavailable";
     el("subtitle").textContent =
       "Could not load envelopes. Check the server and reload.";
     el("query").disabled = el("filter").disabled = true;

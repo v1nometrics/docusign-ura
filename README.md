@@ -43,6 +43,8 @@ This checks the entire batch locally before any upload. It checks paths, require
 
 If a submission times out, URA leaves it pending for reconciliation instead of risking another email. See the [operator guide](DEPLOYMENT.md#recovery).
 
+The dashboard uses the [v1torres.dev](https://v1torres.dev) identity: Geist and Geist Mono (SIL Open Font License, [docs/OFL.txt](docs/OFL.txt)), paper and grafite tones, and status marked by shape and word rather than color.
+
 **Scope.** This is a reference implementation for small batches. Tests exercise simulated AWS services and mocked DocuSign responses. Verify a sandbox signature before using real documents. The new stack replaces the legacy Flask endpoints, file-name parsing and embedded signing links. It requires a fresh deployment.
 
 ## Development

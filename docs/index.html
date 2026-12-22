@@ -3,48 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Envelopes · URA</title>
-    <link rel="icon" href="data:," />
+    <meta name="color-scheme" content="only light" />
+    <title>envelopes · ura</title>
+    <meta
+      name="description"
+      content="Send PDF batches with DocuSign and track each envelope independently. Interactive demo with fictional records."
+    />
+    <link rel="icon" href="./icon.svg" />
+    <link
+      rel="preload"
+      href="./geist-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="./style.css" />
     <script defer src="./app.js"></script>
   </head>
   <body>
+    <a class="skip" href="#list">Skip to envelopes</a>
     <header>
-      <nav>
-        <strong
-          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#d6fa77" />
-            <path
-              d="M7 10v7a9 9 0 0 0 18 0v-7M13 10v7a3 3 0 0 0 6 0v-7"
-              stroke="#193e36"
-              stroke-width="3"
-              fill="none"
-            /></svg
-          >URA</strong
-        ><span>DocuSign workspace</span><b id="mode">Loading…</b>
+      <nav aria-label="Project">
+        <a class="logo" href="https://v1torres.dev" aria-label="v1 torres, home"
+          >›v1<i aria-hidden="true">_</i></a
+        ><span class="crumb">independent &nbsp;/&nbsp; ura</span
+        ><b id="mode">loading…</b>
       </nav>
-    </header>
-    <main>
-      <section>
+      <section class="cover">
         <div>
-          <h1>Envelopes</h1>
+          <small>docusign envelope tracker</small>
+          <h1>envelopes</h1>
           <p id="subtitle" role="status">Reading activity…</p>
         </div>
-        <button hidden id="create">＋ New simulation</button>
+        <button hidden id="create">+ new simulation</button>
       </section>
       <div id="metrics"></div>
+    </header>
+    <main>
       <div class="tools">
         <input
           type="search"
           id="query"
           aria-label="Search envelopes"
-          placeholder="Search title, signer or ID"
+          placeholder="search title, signer or id"
         /><select aria-label="Filter by status" id="filter">
-          <option value="">All statuses</option></select
-        ><button class="light" id="reset" hidden>Reset demo</button>
+          <option value="">all statuses</option></select
+        ><button class="light" id="reset" hidden>reset demo</button>
       </div>
       <div id="list"></div>
-      <footer id="count" aria-live="polite"></footer>
+      <footer>
+        <span id="count" aria-live="polite"></span>
+        <a href="https://github.com/v1nometrics/docusign-ura">source ↗</a>
+      </footer>
     </main>
     <dialog id="modal">
       <form method="dialog">

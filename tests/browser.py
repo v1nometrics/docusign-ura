@@ -16,6 +16,11 @@ with sync_playwright() as pw:
         )
         p.goto("http://127.0.0.1:8765")
         expect(p.locator("#count")).to_have_text("7 of 7 records")
+        loaded = p.evaluate(
+            "document.fonts.ready.then(fs => [...fs].filter(f => f.status === 'loaded')"
+            ".map(f => f.family.replaceAll('\"', '')))"
+        )
+        assert {"Geist", "Geist Mono"} <= set(loaded), loaded
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if "--capture" in sys.argv:
             p.screenshot(path=f"docs/demo-{width}.png", full_page=True)
@@ -36,13 +41,14 @@ with sync_playwright() as pw:
         p.locator("#reset").click()
         expect(p.locator("#count")).to_have_text("7 of 7 records")
         assert not errors, errors
+        assert not errors, errors
         p.route("**/data.txt", lambda route: route.fulfill(json=[]))
         p.reload()
         expect(p.locator("#list")).to_contain_text("No envelopes yet")
         assert not p.locator("#create").is_visible()
         p.route("**/data.txt", lambda route: route.fulfill(status=503))
         p.reload()
-        expect(p.locator("#mode")).to_have_text("Unavailable")
+        expect(p.locator("#mode")).to_have_text("unavailable")
         p.close()
         print(width, "passed")
     browser.close()

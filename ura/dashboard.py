@@ -7,6 +7,16 @@ from pathlib import Path
 
 from .cloud import table
 
+# Explicit allowlist: the dashboard never maps arbitrary paths onto the disk.
+ASSETS = {
+    "/": "text/html",
+    "/style.css": "text/css",
+    "/app.js": "text/javascript",
+    "/icon.svg": "image/svg+xml",
+    "/geist-latin.woff2": "font/woff2",
+    "/geist-mono-latin.woff2": "font/woff2",
+}
+
 
 class Dashboard(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -45,19 +55,18 @@ class Dashboard(BaseHTTPRequestHandler):
                     return self.send_error(503)
             data = json.dumps(rows).encode()
             mime = "application/json"
-        elif self.path in ("/", "/style.css", "/app.js"):
-            mime = {
-                "/": "text/html",
-                "/style.css": "text/css",
-                "/app.js": "text/javascript",
-            }[self.path]
+        elif self.path in ASSETS:
+            mime = ASSETS[self.path]
             data = (
                 Path(__file__).parent.parent / "docs" / (self.path[1:] or "index.html")
             ).read_bytes()
         else:
             return self.send_error(404)
         self.send_response(200)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header(
+            "Content-Type",
+            mime if mime.startswith("font/") else mime + "; charset=utf-8",
+        )
         self.send_header("Cache-Control", "no-store")
         self.send_header(
             "Content-Security-Policy",
